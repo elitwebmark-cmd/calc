@@ -8,95 +8,113 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
   :root{
     --brand:#FE391F; --brand-dark:#d92a12; --brand-soft:#fff1ef;
-    --ink:#15181f; --muted:#6b7280; --line:#e8eaef; --line2:#f0f1f4;
+    --ink:#15181f; --muted:#5f6674; --line:#e8eaef; --line2:#f0f1f4;
     --bg:#ffffff; --soft:#f7f8fa; --soft2:#fbfbfc;
     --good:#16a34a; --good-bg:#eafaf0; --bad:#dc2626; --bad-bg:#fdecec; --warn:#d97706; --warn-bg:#fff5e6;
     --shadow:0 1px 3px rgba(20,24,31,.06),0 8px 24px rgba(20,24,31,.05);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Mulish',Helvetica,Arial,sans-serif;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 20px 70px}
+  body{margin:0;font-family:'Mulish',Helvetica,Arial,sans-serif;background:var(--soft);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 22px 80px}
 
   .topbar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-  .topbar-in{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  .logo{display:flex;align-items:center;gap:0;font-weight:900;font-size:22px;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}
+  .topbar-in{max-width:1220px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:0;font-weight:900;font-size:26px;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}
   .logo .dot{color:var(--brand)}
   .logo .w{color:var(--muted);font-weight:800}
-  .topbar .slug{color:var(--muted);font-size:13px;border-left:1px solid var(--line);padding-left:18px}
-  .top-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+  .topbar .slug{color:var(--muted);font-size:15px;border-left:1px solid var(--line);padding-left:20px}
+  .top-actions{margin-left:auto;display:flex;gap:11px;flex-wrap:wrap}
 
-  .hero{padding:34px 0 6px}
-  .hero h1{font-size:30px;font-weight:900;letter-spacing:-.6px;margin:0 0 8px}
-  .hero p{color:var(--muted);margin:0;max-width:760px}
+  .hero{padding:38px 0 8px}
+  .hero h1{font-size:36px;font-weight:900;letter-spacing:-.7px;margin:0 0 10px}
+  .hero p{color:var(--muted);margin:0;max-width:820px;font-size:17px}
 
-  .grid{display:grid;gap:18px}
+  .grid{display:grid;gap:20px}
   .cols-2{grid-template-columns:1fr 1fr}
   .cols-3{grid-template-columns:repeat(3,1fr)}
   @media(max-width:880px){.cols-2,.cols-3{grid-template-columns:1fr}}
 
-  .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
-  .card h2{font-size:17px;font-weight:800;margin:0 0 16px;display:flex;align-items:center;gap:10px}
-  .card h2 .ic{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:15px;flex:none}
-  .tag{font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:20px;font-weight:600}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);margin-bottom:20px}
+  .card h2{font-size:21px;font-weight:800;margin:0 0 20px;display:flex;align-items:center;gap:12px}
+  .card h2 .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:18px;flex:none}
+  .tag{font-size:12.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 11px;border-radius:20px;font-weight:600}
 
-  label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;font-weight:600}
-  .field{margin-bottom:14px}
+  label{display:block;font-size:14px;color:var(--muted);margin:0 0 6px;font-weight:600}
+  .field{margin-bottom:16px}
   input,select{width:100%;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);
-    border-radius:10px;padding:10px 12px;font-size:14.5px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+    border-radius:11px;padding:12px 14px;font-size:16.5px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
   input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-  .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .hint{font-size:13px;color:var(--muted);margin-top:5px}
 
-  .modebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 6px}
-  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
-  .seg button{cursor:pointer;background:transparent;border:none;color:var(--muted);padding:9px 18px;border-radius:9px;font-size:14px;font-weight:700;font-family:inherit}
+  .modebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 8px}
+  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:5px;gap:3px}
+  .seg button{cursor:pointer;background:transparent;border:none;color:var(--muted);padding:11px 22px;border-radius:9px;font-size:15.5px;font-weight:700;font-family:inherit}
   .seg button.active{background:var(--brand);color:#fff}
-  .btn{cursor:pointer;border:none;font-family:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:11px;display:inline-flex;align-items:center;gap:7px;transition:background .15s,transform .05s}
+  .btn{cursor:pointer;border:none;font-family:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,transform .05s}
   .btn:active{transform:translateY(1px)}
   .btn-primary{background:var(--brand);color:#fff}
   .btn-primary:hover{background:var(--brand-dark)}
   .btn-ghost{background:var(--bg);border:1.5px solid var(--line);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
-  .btn-sm{padding:8px 14px;font-size:13px}
+  .btn-sm{padding:10px 16px;font-size:14.5px}
 
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  th,td{padding:13px 10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
   th:first-child,td:first-child{text-align:left}
-  thead th{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1.5px solid var(--line)}
-  td input,td select{padding:7px 8px;font-size:13px;min-width:82px}
+  thead th{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1.5px solid var(--line)}
+  td input,td select{padding:8px 9px;font-size:14.5px;min-width:88px}
   .chan-name{font-weight:700;border-color:var(--line2)}
   .num{font-variant-numeric:tabular-nums;font-weight:600}
-  tfoot td{border-top:1.5px solid var(--line);border-bottom:none;font-weight:800;background:var(--soft2);font-size:14px}
+  tfoot td{border-top:1.5px solid var(--line);border-bottom:none;font-weight:800;background:var(--soft2);font-size:16px}
   .tbl-wrap{overflow-x:auto;margin:0 -6px}
-  .del{cursor:pointer;color:var(--muted);background:none;border:none;font-size:16px;line-height:1;padding:2px 6px;border-radius:6px}
+  .del{cursor:pointer;color:var(--muted);background:none;border:none;font-size:18px;line-height:1;padding:3px 7px;border-radius:6px}
   .del:hover{color:var(--brand);background:var(--brand-soft)}
 
-  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   @media(max-width:880px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
-  .kpi{background:var(--soft2);border:1px solid var(--line);border-radius:13px;padding:16px}
+  .kpi{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:18px}
   .kpi.hl{background:var(--brand-soft);border-color:#ffd8d1}
-  .kpi .l{font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600}
-  .kpi .v{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi .l{font-size:13.5px;color:var(--muted);margin-bottom:8px;font-weight:600}
+  .kpi .v{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
   .pos{color:var(--good)} .neg{color:var(--bad)}
 
-  .badge{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:7px;font-weight:800}
+  .badge{display:inline-block;font-size:13px;padding:4px 11px;border-radius:8px;font-weight:800}
   .b-good{background:var(--good-bg);color:var(--good)}
   .b-warn{background:var(--warn-bg);color:var(--warn)}
   .b-bad{background:var(--bad-bg);color:var(--bad)}
   .compare td:not(:first-child),.compare th:not(:first-child){text-align:right}
   .compare td:first-child{font-weight:600}
 
-  details{margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
-  summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:700}
-  .foot{color:var(--muted);font-size:12.5px;margin-top:30px;text-align:center;line-height:1.7}
+  details{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}
+  summary{cursor:pointer;color:var(--brand);font-size:15px;font-weight:700}
+  .foot{color:var(--muted);font-size:14px;margin-top:34px;text-align:center;line-height:1.8}
   .foot a{color:var(--brand);text-decoration:none}
 
-  .report-only{display:none}
-  @media print{.no-print{display:none}}
+  /* Report header — only visible when printing */
+  .print-head{display:none}
+
+  @media print{
+    @page{size:A4 landscape;margin:10mm}
+    body{background:#fff;font-size:12px}
+    .no-print{display:none !important}
+    .topbar{display:none}
+    .wrap{max-width:none;padding:0}
+    .hero{display:none}
+    .card{box-shadow:none;border:1px solid #dcdfe6;break-inside:avoid;page-break-inside:avoid;margin-bottom:12px;padding:16px}
+    .card h2{font-size:15px}
+    .kpi .v{font-size:18px}
+    .kpi .l{font-size:11px}
+    table{font-size:11px}
+    th,td{padding:6px 6px}
+    .print-head{display:block;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:16px}
+    .print-head .ph-in{display:flex;justify-content:space-between;align-items:flex-end}
+    .print-head .ph-logo{font-weight:900;font-size:22px}
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  }
 </style>
 </head>
 <body>
@@ -108,19 +126,31 @@
     <div class="top-actions">
       <button class="btn btn-ghost btn-sm" onclick="loadDemo()">&#9655; Демо-дані</button>
       <button class="btn btn-ghost btn-sm" onclick="resetAll()">Очистити</button>
-      <button class="btn btn-primary btn-sm" id="pdf-btn" onclick="downloadPDF()">&#10515; PDF-звіт</button>
+      <button class="btn btn-primary btn-sm" id="pdf-btn" onclick="printReport()">&#10515; PDF-звіт</button>
     </div>
   </div>
 </div>
 
 <div class="wrap">
+
+  <!-- Заголовок звіту (тільки для друку/PDF) -->
+  <div class="print-head">
+    <div class="ph-in">
+      <div>
+        <div class="ph-logo">Elit<span style="color:var(--brand)">-</span><span style="color:var(--muted)">Web</span></div>
+        <div style="color:var(--muted);font-size:12px;margin-top:2px">Звіт: прогноз окупності інтернет-маркетингу</div>
+      </div>
+      <div style="text-align:right;color:var(--muted);font-size:12px" id="print-meta"></div>
+    </div>
+  </div>
+
   <div class="hero no-print">
     <h1>Калькулятор окупності інтернет-маркетингу</h1>
     <p>Прогноз ROI / ROMI загалом і по каналах на основі даних брифу. Заповніть економіку одиниці та бюджети каналів — розрахунок оновлюється миттєво. Натисніть «Демо-дані», щоб побачити приклад.</p>
   </div>
 
   <div class="modebar no-print">
-    <span style="color:var(--muted);font-size:13px;font-weight:700">Тип бізнесу:</span>
+    <span style="color:var(--muted);font-size:15px;font-weight:700">Тип бізнесу:</span>
     <div class="seg">
       <button id="mode-lead" class="active" onclick="setMode('lead')">Ліди / послуги</button>
       <button id="mode-ecom" onclick="setMode('ecom')">E-commerce</button>
@@ -171,7 +201,7 @@
       <div class="kpi"><div class="l">Беззбитковий ROAS</div><div class="v num" id="k-beroas">—</div></div>
       <div class="kpi"><div class="l">Гранична вартість продажу</div><div class="v num" id="k-maxcpo">—</div></div>
     </div>
-    <div class="hint" style="margin-top:10px">Маржа = Чек − Собівартість − Опер. витрати. Це «стеля» вартості залучення одного продажу, вище якої канал працює в мінус.</div>
+    <div class="hint" style="margin-top:12px">Маржа = Чек − Собівартість − Опер. витрати. Це «стеля» вартості залучення одного продажу, вище якої канал працює в мінус.</div>
   </div>
 
   <div class="card">
@@ -195,12 +225,12 @@
       </tfoot>
     </table>
     </div>
-    <div style="margin-top:14px" class="no-print">
+    <div style="margin-top:16px" class="no-print">
       <button class="btn btn-ghost btn-sm" onclick="addChannel()">+ Додати канал</button>
     </div>
     <details class="no-print">
       <summary>Як рахуються стовпці?</summary>
-      <div class="hint" style="margin-top:10px;line-height:1.9">
+      <div class="hint" style="margin-top:12px;line-height:1.9">
         <b>Модель «CPC»</b>: Ліди = (Бюджет ÷ CPC) × CR. &nbsp;•&nbsp; <b>Модель «CPL»</b>: Ліди = Бюджет ÷ CPL (CR ігнорується).<br>
         Продажі = Ліди × конверсія ліда в продаж (для e-commerce лід = продаж, 100%). &nbsp;•&nbsp; Дохід = Продажі × Середній чек.<br>
         ROAS = Дохід ÷ Бюджет. &nbsp;•&nbsp; ДРВ = Бюджет ÷ Дохід. &nbsp;•&nbsp; Вартість продажу = Бюджет ÷ Продажі.<br>
@@ -214,7 +244,7 @@
     <div class="kpi-grid">
       <div class="kpi"><div class="l">Бюджет на маркетинг</div><div class="v num" id="s-budget">—</div></div>
       <div class="kpi"><div class="l">Прогноз доходу</div><div class="v num" id="s-rev">—</div></div>
-      <div class="kpi"><div class="l">Продажів / лідів</div><div class="v num" id="s-sales" style="font-size:18px">—</div></div>
+      <div class="kpi"><div class="l">Продажів / лідів</div><div class="v num" id="s-sales" style="font-size:20px">—</div></div>
       <div class="kpi"><div class="l" id="s-eff-l">Зведений ROAS</div><div class="v num" id="s-eff">—</div></div>
       <div class="kpi hl"><div class="l">Чистий прибуток після реклами</div><div class="v num" id="s-profit">—</div></div>
       <div class="kpi hl"><div class="l">ROMI (окупність маркетингу)</div><div class="v num" id="s-romi">—</div></div>
@@ -225,7 +255,7 @@
 
   <div class="card">
     <h2><span class="ic">&#10003;</span>Цілі клієнта (з брифу) vs Прогноз</h2>
-    <div class="grid cols-3" style="margin-bottom:14px">
+    <div class="grid cols-3" style="margin-bottom:16px">
       <div class="field">
         <label>Бажана к-сть заявок з маркетингу</label>
         <input type="number" id="goal-leads" oninput="calc()" placeholder="напр. 100">
@@ -288,7 +318,7 @@ function renderChannels(){
   channels.forEach((c,i)=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`
-      <td><input class="chan-name" value="${c.name}" oninput="upd(${i},'name',this.value)" style="min-width:150px"></td>
+      <td><input class="chan-name" value="${c.name}" oninput="upd(${i},'name',this.value)" style="min-width:160px"></td>
       <td><input type="number" value="${c.budget||''}" placeholder="0" oninput="upd(${i},'budget',this.value)"></td>
       <td><select onchange="upd(${i},'model',this.value)">
             <option value="cpc"${c.model==='cpc'?' selected':''}>CPC</option>
@@ -412,33 +442,11 @@ function resetAll(){
   renderChannels();calc();
 }
 
-function downloadPDF(){
-  const btn=document.getElementById('pdf-btn');
-  if(btn){btn.disabled=true;btn.textContent='Готую…';}
+function printReport(){
   const stamp=new Date().toLocaleDateString('uk-UA');
-  const banner=document.createElement('div');
-  banner.className='report-only';
-  banner.style.cssText='display:block';
-  banner.innerHTML=`<div style="padding:16px 0;border-bottom:2px solid #FE391F;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px">
-      <div><div style="font-weight:900;font-size:24px">Elit<span style="color:#FE391F">-</span><span style="color:#6b7280">Web</span></div>
-      <div style="color:#6b7280;font-size:13px;margin-top:2px">Звіт: прогноз окупності інтернет-маркетингу</div></div>
-      <div style="text-align:right;color:#6b7280;font-size:12px">Дата: ${stamp}<br>Тип: ${MODE==='ecom'?'E-commerce':'Ліди / послуги'}</div></div>`;
-  const wrap=document.querySelector('.wrap');
-  wrap.insertBefore(banner,wrap.firstChild);
-  const hidden=[...document.querySelectorAll('.wrap .no-print')];
-  hidden.forEach(e=>{e.dataset._d=e.style.display;e.style.display='none';});
-
-  const opt={margin:[8,8,10,8],filename:`Elit-Web_okupnist_${stamp.replace(/\./g,'-')}.pdf`,
-    image:{type:'jpeg',quality:0.98},
-    html2canvas:{scale:2,useCORS:true,windowWidth:1200},
-    jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},
-    pagebreak:{mode:['css','avoid-all']}};
-  html2pdf().set(opt).from(wrap).save().then(cleanup).catch(cleanup);
-  function cleanup(){
-    banner.remove();
-    hidden.forEach(e=>{e.style.display=e.dataset._d||'';});
-    if(btn){btn.disabled=false;btn.innerHTML='&#10515; PDF-звіт';}
-  }
+  document.getElementById('print-meta').innerHTML=
+    'Дата: '+stamp+'<br>Тип бізнесу: '+(MODE==='ecom'?'E-commerce':'Ліди / послуги');
+  window.print();
 }
 
 renderChannels();
@@ -446,3 +454,4 @@ setMode('lead');
 </script>
 </body>
 </html>
+                                                                                                                                          
