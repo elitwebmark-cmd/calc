@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор окупності інтернет-маркетингу — Elit-Web</title>
+<meta name="description" content="Калькулятор окупності (ROI/ROMI) інтернет-маркетингу: загальний розрахунок і по каналах. Elit-Web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{
+    --brand:#FE391F; --brand-dark:#d92a12; --brand-soft:#fff1ef;
+    --ink:#15181f; --muted:#6b7280; --line:#e8eaef; --line2:#f0f1f4;
+    --bg:#ffffff; --soft:#f7f8fa; --soft2:#fbfbfc;
+    --good:#16a34a; --good-bg:#eafaf0; --bad:#dc2626; --bad-bg:#fdecec; --warn:#d97706; --warn-bg:#fff5e6;
+    --shadow:0 1px 3px rgba(20,24,31,.06),0 8px 24px rgba(20,24,31,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Mulish',Helvetica,Arial,sans-serif;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px 70px}
+
+  .topbar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .topbar-in{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:0;font-weight:900;font-size:22px;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}
+  .logo .dot{color:var(--brand)}
+  .logo .w{color:var(--muted);font-weight:800}
+  .topbar .slug{color:var(--muted);font-size:13px;border-left:1px solid var(--line);padding-left:18px}
+  .top-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+
+  .hero{padding:34px 0 6px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:-.6px;margin:0 0 8px}
+  .hero p{color:var(--muted);margin:0;max-width:760px}
+
+  .grid{display:grid;gap:18px}
+  .cols-2{grid-template-columns:1fr 1fr}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:880px){.cols-2,.cols-3{grid-template-columns:1fr}}
+
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .card h2{font-size:17px;font-weight:800;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+  .card h2 .ic{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:15px;flex:none}
+  .tag{font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:20px;font-weight:600}
+
+  label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;font-weight:600}
+  .field{margin-bottom:14px}
+  input,select{width:100%;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:10px 12px;font-size:14.5px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+  .modebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 6px}
+  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
+  .seg button{cursor:pointer;background:transparent;border:none;color:var(--muted);padding:9px 18px;border-radius:9px;font-size:14px;font-weight:700;font-family:inherit}
+  .seg button.active{background:var(--brand);color:#fff}
+  .btn{cursor:pointer;border:none;font-family:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:11px;display:inline-flex;align-items:center;gap:7px;transition:background .15s,transform .05s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:var(--bg);border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-sm{padding:8px 14px;font-size:13px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1.5px solid var(--line)}
+  td input,td select{padding:7px 8px;font-size:13px;min-width:82px}
+  .chan-name{font-weight:700;border-color:var(--line2)}
+  .num{font-variant-numeric:tabular-nums;font-weight:600}
+  tfoot td{border-top:1.5px solid var(--line);border-bottom:none;font-weight:800;background:var(--soft2);font-size:14px}
+  .tbl-wrap{overflow-x:auto;margin:0 -6px}
+  .del{cursor:pointer;color:var(--muted);background:none;border:none;font-size:16px;line-height:1;padding:2px 6px;border-radius:6px}
+  .del:hover{color:var(--brand);background:var(--brand-soft)}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:880px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--soft2);border:1px solid var(--line);border-radius:13px;padding:16px}
+  .kpi.hl{background:var(--brand-soft);border-color:#ffd8d1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600}
+  .kpi .v{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
+
+  .badge{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:7px;font-weight:800}
+  .b-good{background:var(--good-bg);color:var(--good)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-bad{background:var(--bad-bg);color:var(--bad)}
+  .compare td:not(:first-child),.compare th:not(:first-child){text-align:right}
+  .compare td:first-child{font-weight:600}
+
+  details{margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
+  summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:700}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:30px;text-align:center;line-height:1.7}
+  .foot a{color:var(--brand);text-decoration:none}
+
+  .report-only{display:none}
+  @media print{.no-print{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="topbar-in">
+    <a class="logo" href="https://elit-web.ua" target="_blank" rel="noopener">Elit<span class="dot">-</span><span class="w">Web</span></a>
+    <span class="slug">Калькулятор окупності інтернет-маркетингу</span>
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" onclick="loadDemo()">&#9655; Демо-дані</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetAll()">Очистити</button>
+      <button class="btn btn-primary btn-sm" id="pdf-btn" onclick="downloadPDF()">&#10515; PDF-звіт</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero no-print">
+    <h1>Калькулятор окупності інтернет-маркетингу</h1>
+    <p>Прогноз ROI / ROMI загалом і по каналах на основі даних брифу. Заповніть економіку одиниці та бюджети каналів — розрахунок оновлюється миттєво. Натисніть «Демо-дані», щоб побачити приклад.</p>
+  </div>
+
+  <div class="modebar no-print">
+    <span style="color:var(--muted);font-size:13px;font-weight:700">Тип бізнесу:</span>
+    <div class="seg">
+      <button id="mode-lead" class="active" onclick="setMode('lead')">Ліди / послуги</button>
+      <button id="mode-ecom" onclick="setMode('ecom')">E-commerce</button>
+    </div>
+    <span class="hint" id="mode-hint" style="margin-top:0">Заявка → відділ продажів → продаж (є конверсія ліда в продаж)</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">&#8372;</span>Економіка одиниці <span class="tag">блок «Ключові показники» брифу</span></h2>
+    <div class="grid cols-3">
+      <div class="field">
+        <label>Середній чек, грн</label>
+        <input type="number" id="aov" oninput="calc()" placeholder="напр. 2500">
+        <div class="hint">«Який у вас середній чек?»</div>
+      </div>
+      <div class="field">
+        <label>Собівартість одиниці, грн</label>
+        <input type="number" id="cogs" oninput="calc()" placeholder="напр. 1200">
+        <div class="hint">«Середня собівартість одиниці продукту»</div>
+      </div>
+      <div class="field">
+        <label>Операційні витрати на одиницю, грн</label>
+        <input type="number" id="opex" oninput="calc()" placeholder="напр. 300">
+        <div class="hint">Логістика, оренда, ЗП тощо (без маркетингу)</div>
+      </div>
+      <div class="field" id="f-conv">
+        <label>Конверсія ліда в продаж, %</label>
+        <input type="number" id="l2s" oninput="calc()" placeholder="напр. 25">
+        <div class="hint">«Яка зараз конверсія лідів у продажу?»</div>
+      </div>
+      <div class="field">
+        <label>Бажаний чистий прибуток з продажу, грн</label>
+        <input type="number" id="wantprofit" oninput="calc()" placeholder="напр. 500">
+        <div class="hint">«Скільки хочете заробляти чистими з продажу?»</div>
+      </div>
+      <div class="field">
+        <label>Метрика ефективності</label>
+        <select id="metric" onchange="calc()">
+          <option value="roas">ROAS (дохід / витрати)</option>
+          <option value="drv">ДРВ (витрати / дохід), %</option>
+        </select>
+        <div class="hint">«ДРВ чи ROAS?»</div>
+      </div>
+    </div>
+    <div class="kpi-grid" style="margin-top:4px">
+      <div class="kpi"><div class="l">Валова маржа з продажу</div><div class="v num" id="k-margin">—</div></div>
+      <div class="kpi"><div class="l">Маржинальність</div><div class="v num" id="k-marginpct">—</div></div>
+      <div class="kpi"><div class="l">Беззбитковий ROAS</div><div class="v num" id="k-beroas">—</div></div>
+      <div class="kpi"><div class="l">Гранична вартість продажу</div><div class="v num" id="k-maxcpo">—</div></div>
+    </div>
+    <div class="hint" style="margin-top:10px">Маржа = Чек − Собівартість − Опер. витрати. Це «стеля» вартості залучення одного продажу, вище якої канал працює в мінус.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">&#128202;</span>Розрахунок по каналах</h2>
+    <div class="tbl-wrap">
+    <table id="chan-table">
+      <thead>
+        <tr>
+          <th>Канал</th><th>Бюджет</th><th>Модель</th><th>CPC / CPL</th><th>CR клік→лід,%</th>
+          <th>Ліди</th><th class="ecom-hide">Продажі</th><th>Дохід</th>
+          <th id="th-eff">ROAS</th><th>Варт. продажу</th><th>Чистий&nbsp;прибуток</th><th>ROMI</th><th class="no-print"></th>
+        </tr>
+      </thead>
+      <tbody id="chan-body"></tbody>
+      <tfoot>
+        <tr>
+          <td>РАЗОМ</td><td class="num" id="t-budget">—</td><td></td><td></td><td></td>
+          <td class="num" id="t-leads">—</td><td class="num ecom-hide" id="t-sales">—</td><td class="num" id="t-rev">—</td>
+          <td class="num" id="t-eff">—</td><td class="num" id="t-cpo">—</td><td class="num" id="t-profit">—</td><td class="num" id="t-romi">—</td><td class="no-print"></td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+    <div style="margin-top:14px" class="no-print">
+      <button class="btn btn-ghost btn-sm" onclick="addChannel()">+ Додати канал</button>
+    </div>
+    <details class="no-print">
+      <summary>Як рахуються стовпці?</summary>
+      <div class="hint" style="margin-top:10px;line-height:1.9">
+        <b>Модель «CPC»</b>: Ліди = (Бюджет ÷ CPC) × CR. &nbsp;•&nbsp; <b>Модель «CPL»</b>: Ліди = Бюджет ÷ CPL (CR ігнорується).<br>
+        Продажі = Ліди × конверсія ліда в продаж (для e-commerce лід = продаж, 100%). &nbsp;•&nbsp; Дохід = Продажі × Середній чек.<br>
+        ROAS = Дохід ÷ Бюджет. &nbsp;•&nbsp; ДРВ = Бюджет ÷ Дохід. &nbsp;•&nbsp; Вартість продажу = Бюджет ÷ Продажі.<br>
+        Чистий прибуток = Продажі × Валова маржа − Бюджет. &nbsp;•&nbsp; ROMI = Чистий прибуток ÷ Бюджет × 100%.
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">&#127919;</span>Загальний підсумок</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="l">Бюджет на маркетинг</div><div class="v num" id="s-budget">—</div></div>
+      <div class="kpi"><div class="l">Прогноз доходу</div><div class="v num" id="s-rev">—</div></div>
+      <div class="kpi"><div class="l">Продажів / лідів</div><div class="v num" id="s-sales" style="font-size:18px">—</div></div>
+      <div class="kpi"><div class="l" id="s-eff-l">Зведений ROAS</div><div class="v num" id="s-eff">—</div></div>
+      <div class="kpi hl"><div class="l">Чистий прибуток після реклами</div><div class="v num" id="s-profit">—</div></div>
+      <div class="kpi hl"><div class="l">ROMI (окупність маркетингу)</div><div class="v num" id="s-romi">—</div></div>
+      <div class="kpi"><div class="l">Окупність 1 грн реклами</div><div class="v num" id="s-payback">—</div></div>
+      <div class="kpi"><div class="l">Вартість ліда (зведена)</div><div class="v num" id="s-cpl">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">&#10003;</span>Цілі клієнта (з брифу) vs Прогноз</h2>
+    <div class="grid cols-3" style="margin-bottom:14px">
+      <div class="field">
+        <label>Бажана к-сть заявок з маркетингу</label>
+        <input type="number" id="goal-leads" oninput="calc()" placeholder="напр. 100">
+        <div class="hint">«Яку кількість заявок хочете отримати?»</div>
+      </div>
+      <div class="field">
+        <label>Прийнятна вартість ліда, грн</label>
+        <input type="number" id="goal-cpl" oninput="calc()" placeholder="напр. 250">
+        <div class="hint">«Яка вартість ліда прийнятна?»</div>
+      </div>
+      <div class="field">
+        <label>Прийнятний бюджет на маркетинг, грн</label>
+        <input type="number" id="goal-budget" oninput="calc()" placeholder="напр. 30000">
+        <div class="hint">«Який бюджет на канали прийнятний?»</div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+    <table class="compare">
+      <thead><tr><th>Показник</th><th>Ціль клієнта</th><th>Прогноз</th><th>Статус</th></tr></thead>
+      <tbody id="cmp-body"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <p class="foot no-print">
+    <b>Elit-Web</b> · Калькулятор окупності інтернет-маркетингу<br>
+    Модель прогнозна — точність результату залежить від точності вхідних даних. &nbsp;<a href="https://elit-web.ua" target="_blank" rel="noopener">elit-web.ua</a>
+  </p>
+</div>
+
+<script>
+let MODE='lead';
+const DEFAULT_CHANNELS=[
+  {name:'Google Ads (Пошук)',budget:0,model:'cpc',cost:8,cr:4},
+  {name:'Google Shopping / PMax',budget:0,model:'cpc',cost:5,cr:3},
+  {name:'Meta Ads (FB/Instagram)',budget:0,model:'cpc',cost:6,cr:3},
+  {name:'SEO',budget:0,model:'cpl',cost:200,cr:0},
+  {name:'Email / CRM-маркетинг',budget:0,model:'cpl',cost:120,cr:0},
+];
+let channels=JSON.parse(JSON.stringify(DEFAULT_CHANNELS));
+
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const money=(n,d=0)=>isFinite(n)?fmt(n,d)+' грн':'—';
+const val=id=>{const v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;};
+
+function setMode(m){
+  MODE=m;
+  document.getElementById('mode-lead').classList.toggle('active',m==='lead');
+  document.getElementById('mode-ecom').classList.toggle('active',m==='ecom');
+  document.getElementById('f-conv').style.display=(m==='ecom')?'none':'block';
+  document.getElementById('mode-hint').textContent=(m==='ecom')
+    ? 'Продаж на сайті одразу (лід = замовлення, конверсія 100%)'
+    : 'Заявка → відділ продажів → продаж (є конверсія ліда в продаж)';
+  document.querySelectorAll('.ecom-hide').forEach(el=>el.style.display=(m==='ecom')?'none':'');
+  calc();
+}
+
+function renderChannels(){
+  const tb=document.getElementById('chan-body');tb.innerHTML='';
+  channels.forEach((c,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><input class="chan-name" value="${c.name}" oninput="upd(${i},'name',this.value)" style="min-width:150px"></td>
+      <td><input type="number" value="${c.budget||''}" placeholder="0" oninput="upd(${i},'budget',this.value)"></td>
+      <td><select onchange="upd(${i},'model',this.value)">
+            <option value="cpc"${c.model==='cpc'?' selected':''}>CPC</option>
+            <option value="cpl"${c.model==='cpl'?' selected':''}>CPL</option></select></td>
+      <td><input type="number" value="${c.cost||''}" placeholder="0" oninput="upd(${i},'cost',this.value)"></td>
+      <td><input type="number" value="${c.cr||''}" placeholder="—" oninput="upd(${i},'cr',this.value)" ${c.model==='cpl'?'disabled style="opacity:.4"':''}></td>
+      <td class="num" id="c-leads-${i}">—</td>
+      <td class="num ecom-hide" id="c-sales-${i}">—</td>
+      <td class="num" id="c-rev-${i}">—</td>
+      <td class="num" id="c-eff-${i}">—</td>
+      <td class="num" id="c-cpo-${i}">—</td>
+      <td class="num" id="c-profit-${i}">—</td>
+      <td class="num" id="c-romi-${i}">—</td>
+      <td class="no-print"><button class="del" onclick="delChannel(${i})" title="Видалити">&#10005;</button></td>`;
+    tb.appendChild(tr);
+  });
+  document.querySelectorAll('.ecom-hide').forEach(el=>el.style.display=(MODE==='ecom')?'none':'');
+}
+function upd(i,key,v){channels[i][key]=v;if(key==='model')renderChannels();calc();}
+function addChannel(){channels.push({name:'Новий канал',budget:0,model:'cpc',cost:5,cr:3});renderChannels();calc();}
+function delChannel(i){channels.splice(i,1);renderChannels();calc();}
+
+function calc(){
+  const aov=val('aov'),cogs=val('cogs'),opex=val('opex');
+  const metric=document.getElementById('metric').value;
+  const effLabel=metric==='drv'?'ДРВ':'ROAS';
+  document.getElementById('th-eff').textContent=effLabel;
+  document.getElementById('s-eff-l').textContent='Зведений '+effLabel;
+  const l2s=(MODE==='ecom')?100:val('l2s');
+  const margin=aov-cogs-opex;
+  const marginPct=aov>0?margin/aov*100:NaN;
+  const beRoas=margin>0?aov/margin:NaN;
+
+  const km=document.getElementById('k-margin');km.textContent=money(margin);km.className='v num '+(margin>0?'pos':(margin<0?'neg':''));
+  document.getElementById('k-marginpct').textContent=isFinite(marginPct)?fmt(marginPct,1)+'%':'—';
+  document.getElementById('k-beroas').textContent=isFinite(beRoas)?fmt(beRoas,2)+'x':'—';
+  document.getElementById('k-maxcpo').textContent=margin>0?money(margin):'—';
+
+  let T={budget:0,leads:0,sales:0,rev:0,profit:0};
+  channels.forEach((c,i)=>{
+    const b=+c.budget||0,cost=+c.cost||0,cr=+c.cr||0;
+    let leads=(c.model==='cpc')?(cost>0?(b/cost)*(cr/100):0):(cost>0?b/cost:0);
+    const sales=leads*(l2s/100), rev=sales*aov;
+    const eff=metric==='drv'?(rev>0?b/rev*100:NaN):(b>0?rev/b:NaN);
+    const cpo=sales>0?b/sales:NaN, profit=sales*margin-b, romi=b>0?profit/b*100:NaN;
+    setTxt(`c-leads-${i}`,fmt(leads,1));
+    setTxt(`c-sales-${i}`,fmt(sales,1));
+    setTxt(`c-rev-${i}`,money(rev));
+    setTxt(`c-eff-${i}`,isFinite(eff)?(metric==='drv'?fmt(eff,1)+'%':fmt(eff,2)+'x'):'—');
+    setTxt(`c-cpo-${i}`,isFinite(cpo)?money(cpo):'—');
+    colorTxt(`c-profit-${i}`,money(profit),profit);
+    colorTxt(`c-romi-${i}`,isFinite(romi)?fmt(romi,0)+'%':'—',romi);
+    T.budget+=b;T.leads+=leads;T.sales+=sales;T.rev+=rev;T.profit+=profit;
+  });
+
+  setTxt('t-budget',money(T.budget));setTxt('t-leads',fmt(T.leads,1));setTxt('t-sales',fmt(T.sales,1));setTxt('t-rev',money(T.rev));
+  const tEff=metric==='drv'?(T.rev>0?T.budget/T.rev*100:NaN):(T.budget>0?T.rev/T.budget:NaN);
+  setTxt('t-eff',isFinite(tEff)?(metric==='drv'?fmt(tEff,1)+'%':fmt(tEff,2)+'x'):'—');
+  setTxt('t-cpo',T.sales>0?money(T.budget/T.sales):'—');
+  const tRomi=T.budget>0?T.profit/T.budget*100:NaN;
+  colorTxt('t-profit',money(T.profit),T.profit);
+  colorTxt('t-romi',isFinite(tRomi)?fmt(tRomi,0)+'%':'—',T.profit);
+
+  setTxt('s-budget',money(T.budget));setTxt('s-rev',money(T.rev));
+  setTxt('s-sales',MODE==='ecom'?fmt(T.sales,1)+' продажів':fmt(T.leads,1)+' лідів / '+fmt(T.sales,1)+' прод.');
+  setTxt('s-eff',isFinite(tEff)?(metric==='drv'?fmt(tEff,1)+'%':fmt(tEff,2)+'x'):'—');
+  colorTxt('s-profit',money(T.profit),T.profit);
+  colorTxt('s-romi',isFinite(tRomi)?fmt(tRomi,0)+'%':'—',T.profit);
+  const payback=T.budget>0?(T.sales*margin)/T.budget:NaN;
+  colorTxt('s-payback',isFinite(payback)?fmt(payback,2)+' грн':'—',payback-1);
+  setTxt('s-cpl',T.leads>0?money(T.budget/T.leads):'—');
+
+  renderCompare(T);
+}
+
+function renderCompare(T){
+  const gl=val('goal-leads'),gcpl=val('goal-cpl'),gb=val('goal-budget');
+  const cpl=T.leads>0?T.budget/T.leads:NaN;
+  const cmp=(goal,actual,lower)=>{
+    if(!goal)return{b:'b-warn',t:'—'};
+    if(!isFinite(actual))return{b:'b-warn',t:'немає даних'};
+    const ok=lower?actual<=goal*1.001:actual>=goal*0.999;
+    return ok?{b:'b-good',t:'✔ виконано'}:{b:'b-bad',t:'✘ не досягнуто'};
+  };
+  const ml=MODE==='ecom'?T.sales:T.leads;
+  const rows=[
+    ['Кількість заявок/лідів',gl?fmt(gl,0):'—',fmt(ml,1),cmp(gl,ml,false)],
+    ['Вартість ліда (CPL)',gcpl?money(gcpl):'—',isFinite(cpl)?money(cpl):'—',cmp(gcpl,cpl,true)],
+    ['Бюджет на маркетинг',gb?money(gb):'—',money(T.budget),cmp(gb,T.budget,true)],
+    ['Чистий прибуток після реклами','> 0',money(T.profit),T.profit>0?{b:'b-good',t:'✔ прибутково'}:{b:'b-bad',t:'✘ збиток'}],
+  ];
+  document.getElementById('cmp-body').innerHTML=rows.map(r=>
+    `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td><span class="badge ${r[3].b}">${r[3].t}</span></td></tr>`).join('');
+}
+
+function setTxt(id,t){const e=document.getElementById(id);if(e)e.textContent=t;}
+function colorTxt(id,t,sign){const e=document.getElementById(id);if(!e)return;e.textContent=t;const cls=(sign>0?'pos':(sign<0?'neg':''));e.className=(e.tagName==='TD'?'num ':'v num ')+cls;}
+
+function loadDemo(){
+  setMode('lead');
+  document.getElementById('aov').value=2500;
+  document.getElementById('cogs').value=1200;
+  document.getElementById('opex').value=300;
+  document.getElementById('l2s').value=25;
+  document.getElementById('wantprofit').value=500;
+  document.getElementById('goal-leads').value=100;
+  document.getElementById('goal-cpl').value=250;
+  document.getElementById('goal-budget').value=30000;
+  channels=[
+    {name:'Google Ads (Пошук)',budget:12000,model:'cpc',cost:8,cr:4},
+    {name:'Google Shopping / PMax',budget:6000,model:'cpc',cost:5,cr:3},
+    {name:'Meta Ads (FB/Instagram)',budget:8000,model:'cpc',cost:6,cr:3},
+    {name:'SEO',budget:6000,model:'cpl',cost:200,cr:0},
+    {name:'Email / CRM-маркетинг',budget:2000,model:'cpl',cost:120,cr:0},
+  ];
+  renderChannels();calc();
+}
+function resetAll(){
+  ['aov','cogs','opex','l2s','wantprofit','goal-leads','goal-cpl','goal-budget'].forEach(id=>document.getElementById(id).value='');
+  channels=JSON.parse(JSON.stringify(DEFAULT_CHANNELS));
+  renderChannels();calc();
+}
+
+function downloadPDF(){
+  const btn=document.getElementById('pdf-btn');
+  if(btn){btn.disabled=true;btn.textContent='Готую…';}
+  const stamp=new Date().toLocaleDateString('uk-UA');
+  const banner=document.createElement('div');
+  banner.className='report-only';
+  banner.style.cssText='display:block';
+  banner.innerHTML=`<div style="padding:16px 0;border-bottom:2px solid #FE391F;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px">
+      <div><div style="font-weight:900;font-size:24px">Elit<span style="color:#FE391F">-</span><span style="color:#6b7280">Web</span></div>
+      <div style="color:#6b7280;font-size:13px;margin-top:2px">Звіт: прогноз окупності інтернет-маркетингу</div></div>
+      <div style="text-align:right;color:#6b7280;font-size:12px">Дата: ${stamp}<br>Тип: ${MODE==='ecom'?'E-commerce':'Ліди / послуги'}</div></div>`;
+  const wrap=document.querySelector('.wrap');
+  wrap.insertBefore(banner,wrap.firstChild);
+  const hidden=[...document.querySelectorAll('.wrap .no-print')];
+  hidden.forEach(e=>{e.dataset._d=e.style.display;e.style.display='none';});
+
+  const opt={margin:[8,8,10,8],filename:`Elit-Web_okupnist_${stamp.replace(/\./g,'-')}.pdf`,
+    image:{type:'jpeg',quality:0.98},
+    html2canvas:{scale:2,useCORS:true,windowWidth:1200},
+    jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},
+    pagebreak:{mode:['css','avoid-all']}};
+  html2pdf().set(opt).from(wrap).save().then(cleanup).catch(cleanup);
+  function cleanup(){
+    banner.remove();
+    hidden.forEach(e=>{e.style.display=e.dataset._d||'';});
+    if(btn){btn.disabled=false;btn.innerHTML='&#10515; PDF-звіт';}
+  }
+}
+
+renderChannels();
+setMode('lead');
+</script>
+</body>
+</html>
